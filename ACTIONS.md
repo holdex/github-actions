@@ -83,7 +83,8 @@ Path: `/.github/actions/base/markdown-check`
 - If `rumdl` is declared in `package.json`, installs project dependencies with frozen lockfile.
 - Uses project-local `rumdl` (`./node_modules/.bin/rumdl`) when available.
 - Otherwise falls back to `pnpm dlx` / `npx` / `bunx rumdl`.
-- Runs `rumdl check --output-format github --fail-on error` on changed markdown files.
+- Runs `rumdl check --output-format github --fail-on warning` on changed markdown files.
+- Fails on warnings and errors. To keep a rule advisory, set `severity = "info"` for it in the repository's rumdl config.
 - Respects `HOLDEX_WORKING_DIR` env var: all steps run in that directory when set.
 
 ### `base/commit-check`

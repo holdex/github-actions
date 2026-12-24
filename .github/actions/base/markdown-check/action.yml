@@ -108,4 +108,4 @@ runs:
           fi
         }
 
-        run_rumdl check --output-format github --fail-on error ${{ steps.resolved-markdown-files.outputs.files }}
+        run_rumdl check --output-format github --fail-on warning ${{ steps.resolved-markdown-files.outputs.files }}
